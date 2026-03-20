@@ -115,7 +115,7 @@ const HUD_DATA = [
         </ul>
       </div>
     )
-  }
+  },
   {
     id: '06',
     title: 'Rubric',
