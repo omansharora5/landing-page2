@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FDFBF7;
+    color: #1A1A1A;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(196, 116, 74, 0.2);
+    color: #1A1A1A;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #EFECE8;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C5C0BB;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C4744A;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(253, 251, 247, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 24px rgba(26, 26, 26, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .frosted-panel {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 8px 32px rgba(26, 26, 26, 0.08);
+  }
+
+  .metal-border {
+    border: 1px solid rgba(197, 192, 187, 0.5);
+    background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(239,236,232,0.6));
+  }
+
+  .flow-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flow-line::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -100%;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(196, 116, 74, 0.6), transparent);
+    animation: flow 2s linear infinite;
+    transform: translateY(-50%);
+  }
+
+  @keyframes flow {
+    0% { left: -100%; }
+    100% { left: 200%; }
+  }
+
+  .data-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #C4744A;
+    position: absolute;
+    animation: travel 3s linear infinite;
+  }
+
+  @keyframes travel {
+    0% { left: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { left: 100%; opacity: 0; }
+  }
+
+  .code-block {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    background: rgba(26, 26, 26, 0.95);
+    color: #E8E2D9;
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .laser-beam {
+    background: linear-gradient(90deg, transparent, rgba(196, 116, 74, 0.4), rgba(196, 116, 74, 0.8), rgba(196, 116, 74, 0.4), transparent);
+    animation: scan 2.5s ease-in-out infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { transform: translateY(300%); opacity: 0.7; }
+  }
+
+  .waveform-bar {
+    display: inline-block;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to top, #C4744A, #7A9E7E);
+    animation: wave 1.2s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: scaleY(0.3); }
+    50% { transform: scaleY(1); }
+  }
+}
+
+@layer utilities {
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #C4744A, #7A9E7E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-gradient-warm {
+    border: 1px solid;
+    border-image: linear-gradient(135deg, #C4744A40, #7A9E7E40) 1;
+  }
+}
